@@ -1,4 +1,4 @@
-name = "radix_verification"
+name = "cubrid_dev2_btree_radix_sort_lean_verification"
 version = "0.1.0"
 defaultTargets = ["Radix", "radix_checks"]
 

@@ -1,4 +1,6 @@
-# radix.html의 Lean 4 검증
+# cubrid-dev2-btree-radix-sort-lean-verification
+
+CUBRID B-tree index build의 radix sort 설계(`radix.html`)를 Lean 4로 검증하는 프로젝트다.
 
 **판정: MSD 정렬의 핵심 구조는 조건부로 올바르다. HTML 전체 설계가 검증된 것은 아니다.** 실행 가능한 Lean 명세와 일반 정리의 증명을 작성했다. 원문의 메모리 비율 주장은 반례가 있고, 정렬 결과에 영향을 주는 세 가지 구현 규칙은 명확히 해야 한다.
 
@@ -103,4 +105,4 @@ Lean 명세는 설계의 정렬 의미와 용량 산술을 검증한다. 다음 
 
 원본: [radix.html](radix.html), SHA-256 `a5d2a8f743c0527f901365801b399c993b963f83a63e1ca0edb2a10419322e08`.
 
-작업 위치: `/home/vimkim/learn/radix-sort`. 원본 HTML과 Lean 검증 결과를 함께 버전 관리하며, 재생성할 수 있는 `.lake/` build 출력은 제외한다. 추적 항목은 work-tracker **377**이다.
+작업 위치: `/home/vimkim/learn/cubrid-dev2-btree-radix-sort-lean-verification`. 원본 HTML과 Lean 검증 결과를 함께 버전 관리하며, 재생성할 수 있는 `.lake/` build 출력은 제외한다. 추적 항목은 work-tracker **377**이다.

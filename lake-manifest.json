@@ -1,5 +1,5 @@
 {"version": "1.1.0",
  "packagesDir": ".lake/packages",
  "packages": [],
- "name": "radix_verification",
+ "name": "cubrid_dev2_btree_radix_sort_lean_verification",
  "lakeDir": ".lake"}
