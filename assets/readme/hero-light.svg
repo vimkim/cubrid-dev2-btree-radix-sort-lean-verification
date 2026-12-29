@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="hero-light-title hero-light-desc">
+  <title id="hero-light-title">cubrid-dev2-btree-radix-sort-lean-verification</title>
+  <desc id="hero-light-desc">Lean 4 formal verification of the CUBRID B-tree index build radix sort design (radix.html).</desc>
+
+  <rect x="1" y="1" width="1198" height="238" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="44" y="42" width="4" height="156" rx="2" fill="#0f766e"/>
+
+  <text x="68" y="66" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="600" letter-spacing="1.2" fill="#64748b">LEAN 4 VERIFICATION</text>
+  <text x="68" y="116" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="40" font-weight="700" fill="#0f172a">CUBRID radix sort proof</text>
+  <text x="68" y="153" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="20" font-weight="400" fill="#334155">Lean 4.24.0 proofs and counterexamples for radix.html</text>
+  <text x="68" y="190" xml:space="preserve" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#64748b">Std only  |  no Mathlib  |  no sorryAx</text>
+
+  <rect x="692" y="32" width="464" height="176" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="692" y1="74" x2="1156" y2="74" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="714" y="59" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#64748b">$ ./verify.sh</text>
+  <circle cx="1134" cy="53" r="5" fill="#0f766e"/>
+
+  <text x="714" y="108" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="600" fill="#0f172a">lake build</text>
+  <rect x="976" y="86" width="162" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1057" y="107" text-anchor="middle" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="600" fill="#0f766e">kernel OK</text>
+
+  <text x="714" y="146" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#334155">radix_checks</text>
+  <rect x="976" y="124" width="162" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1057" y="145" text-anchor="middle" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#64748b">28 PASS</text>
+
+  <text x="714" y="184" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#334155">ProofAudit.lean</text>
+  <rect x="976" y="162" width="162" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1057" y="183" text-anchor="middle" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#64748b">49 theorems</text>
+</svg>

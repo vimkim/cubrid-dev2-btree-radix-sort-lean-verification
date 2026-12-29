@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CUBRID B-tree radix sort Lean 4 verification",
+    "locale": "en",
+    "output": "how-it-works.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/vimkim/cubrid-dev2-btree-radix-sort-lean-verification.git",
+      "provider": "github",
+      "revision": "22f6b6d7d3f6e27e5b0982b06941072c32607f7e"
+    },
+    "legend": {
+      "entries": {
+        "external": { "label": "Source spec" },
+        "backend": { "label": "Lean 4 module" },
+        "frontend": { "label": "Runner / check" },
+        "security": { "label": "Audit / counterexample" }
+      }
+    }
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    {
+      "id": "radix_html",
+      "type": "external",
+      "label": "radix.html",
+      "sublabel": "Design spec (§1–§9)",
+      "row": 0,
+      "col": 0,
+      "sources": [
+        { "path": "radix.html", "line": 223, "end_line": 260 },
+        { "path": "radix.html", "line": 1234, "end_line": 1260 }
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Domain.lean",
+      "sublabel": "Type plan & 64-word cap",
+      "row": 0,
+      "col": 1,
+      "sources": [
+        { "path": "Radix/Domain.lean", "line": 44, "end_line": 89 }
+      ]
+    },
+    {
+      "id": "encoding",
+      "type": "backend",
+      "label": "Encoding.lean",
+      "sublabel": "Signed, DESC, IEEE, OID",
+      "row": 0,
+      "col": 2,
+      "sources": [
+        { "path": "Radix/Encoding.lean", "line": 6, "end_line": 146 }
+      ]
+    },
+    {
+      "id": "memory",
+      "type": "backend",
+      "label": "Memory.lean",
+      "sublabel": "Arena & stack bounds",
+      "row": 0,
+      "col": 3,
+      "sources": [
+        { "path": "Radix/Memory.lean", "line": 14, "end_line": 122 }
+      ]
+    },
+    {
+      "id": "core",
+      "type": "backend",
+      "label": "Core.lean",
+      "sublabel": "MSD, cutoff, shortcut",
+      "row": 1,
+      "col": 1,
+      "sources": [
+        { "path": "Radix/Core.lean", "line": 164, "end_line": 276 }
+      ]
+    },
+    {
+      "id": "protocol",
+      "type": "backend",
+      "label": "Protocol.lean",
+      "sublabel": "init/accept/sort/next/reset",
+      "row": 1,
+      "col": 2,
+      "sources": [
+        { "path": "Radix/Protocol.lean", "line": 10, "end_line": 115 }
+      ]
+    },
+    {
+      "id": "counterexamples",
+      "type": "security",
+      "label": "Counterexamples.lean",
+      "sublabel": "5 kernel-proved flaws",
+      "row": 1,
+      "col": 3,
+      "sources": [
+        { "path": "Radix/Counterexamples.lean", "line": 20, "end_line": 72 }
+      ]
+    },
+    {
+      "id": "verify_sh",
+      "type": "frontend",
+      "label": "verify.sh",
+      "sublabel": "Rejects sorry/admit/axiom",
+      "row": 2,
+      "col": 0,
+      "sources": [
+        { "path": "verify.sh", "line": 1, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "radix_lib",
+      "type": "backend",
+      "label": "Radix.lean",
+      "sublabel": "lake build kernel check",
+      "row": 2,
+      "col": 1,
+      "sources": [
+        { "path": "Radix.lean", "line": 1, "end_line": 6 },
+        { "path": "lakefile.toml", "line": 1, "end_line": 10 }
+      ]
+    },
+    {
+      "id": "main_checks",
+      "type": "frontend",
+      "label": "Main.lean",
+      "sublabel": "radix_checks (28 PASS)",
+      "row": 2,
+      "col": 2,
+      "sources": [
+        { "path": "Main.lean", "line": 37, "end_line": 64 }
+      ]
+    },
+    {
+      "id": "proof_audit",
+      "type": "security",
+      "label": "ProofAudit.lean",
+      "sublabel": "49 #print axioms checks",
+      "row": 2,
+      "col": 3,
+      "sources": [
+        { "path": "ProofAudit.lean", "line": 1, "end_line": 51 }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Radix/ Lean 4 library (Std only)",
+      "wraps": ["domain", "encoding", "memory", "core", "protocol", "counterexamples"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Verification pipeline (Lean 4.24.0)",
+      "wraps": ["verify_sh", "radix_lib", "main_checks", "proof_audit"]
+    }
+  ],
+  "connections": [
+    { "id": "spec-to-domain", "from": "radix_html", "to": "domain", "label": "spec rules", "variant": "default" },
+    { "id": "domain-to-encoding", "from": "domain", "to": "encoding", "label": "word budget", "variant": "default" },
+    { "id": "encoding-to-core", "from": "encoding", "to": "core", "label": "digits + OID", "variant": "emphasis" },
+    { "id": "core-to-protocol", "from": "core", "to": "protocol", "label": "sortRun", "variant": "emphasis" },
+    { "id": "memory-to-protocol", "from": "memory", "to": "protocol", "label": "Arena caps", "variant": "default" },
+    { "id": "core-to-lib", "from": "core", "to": "radix_lib", "label": "imports", "variant": "dashed" },
+    { "id": "counter-to-audit", "from": "counterexamples", "to": "proof_audit", "label": "5 flaws", "variant": "dashed" },
+    { "id": "verify-to-lib", "from": "verify_sh", "to": "radix_lib", "label": "lake build", "variant": "emphasis" },
+    { "id": "lib-to-main", "from": "radix_lib", "to": "main_checks", "label": "radix_checks", "variant": "emphasis" },
+    { "id": "lib-to-audit", "from": "radix_lib", "to": "proof_audit", "label": "no sorryAx", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Conditional Verdict",
+      "items": [
+        "Core MSD sort is proved correct when encoding matches the real comparator",
+        "49 audited theorems depend only on Lean's standard axioms (no sorryAx)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "4 Spec Issues Found",
+      "items": [
+        "0.62% stack ratio counterexample; DESC double reversal; short shortcuts",
+        "VARBIT moving count word fails; fixed domain capacity restores order"
+      ]
+    }
+  ]
+}
